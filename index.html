@@ -2,42 +2,49 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Mobile Counter</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- The "Phone" Container to give it that vertical mobile shape -->
     <div class="phone-frame">
         <div class="app-container">
-            
-            <!-- 1. The Count Display (Moved to the top) -->
+
+            <!-- 1. Count Display (top) -->
             <div class="count-display">
-                <span class="count" id="count">0</span>
+                <span class="count" id="count" role="status" aria-live="polite" aria-atomic="true">0</span>
             </div>
 
-            <!-- 2. The Action Buttons -->
-            <div class="button-row">
-                <!-- The Minus Button -->
-                <button class="btn-decrement" id="decBtn" aria-label="Decrement">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                </button>
-
-                <!-- The Big Round Plus Button -->
-                <button class="btn-increment" id="incBtn" aria-label="Increment">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+            <!-- 2. Controls (bottom, thumb reach) -->
+            <div class="controls">
+                <!-- Big round + -->
+                <button class="btn-increment" id="incBtn" type="button" aria-label="Increment">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="3" stroke-linecap="round" aria-hidden="true">
                         <line x1="12" y1="5" x2="12" y2="19"></line>
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                     </svg>
                 </button>
+
+                <!-- Small − and Reset, directly under the + -->
+                <div class="btn-row">
+                    <button class="btn-decrement" id="decBtn" type="button" aria-label="Decrement">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+
+                    <button class="reset-btn" id="resetBtn" type="button" aria-label="Reset counter to zero">Reset</button>
+                </div>
             </div>
 
-            <!-- 3. Reset Button at the bottom -->
-            <button class="reset-btn" id="resetBtn">Reset</button>
-            
         </div>
     </div>
 

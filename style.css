@@ -1,41 +1,55 @@
-/* --- Base & Mobile Layout --- */
+/* --- Base --- */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    -webkit-tap-highlight-color: transparent; /* Removes blue flash on mobile taps */
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;              /* no pull-to-refresh / bounce */
+    touch-action: manipulation;             /* THE double-tap-zoom fix */
+    -webkit-text-size-adjust: 100%;         /* stop iOS font inflation */
+    user-select: none;
+    -webkit-user-select: none;              /* no long-press text selection */
 }
 
 body {
-    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #0a0a0a; /* Darker background outside the "phone" */
+    background-color: #0a0a0a;
+    background-image:
+        radial-gradient(120% 80% at 50% 0%,   rgba(106, 17, 203, .14), transparent 60%),
+        radial-gradient(100% 60% at 50% 100%, rgba(37, 117, 252, .12), transparent 65%);
     font-family: system-ui, -apple-system, sans-serif;
     color: #ffffff;
 }
 
-/* Creates the vertical "phone" shape */
+/* --- The vertical "phone" --- */
 .phone-frame {
     width: 100%;
     max-width: 400px;
     height: 100vh;
+    height: 100dvh;                         /* fallback above, dvh on modern browsers */
     max-height: 850px;
     background: linear-gradient(180deg, #18181b 0%, #0f0f11 100%);
     border-radius: 40px;
     border: 8px solid #27272a;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .8);
     overflow: hidden;
     position: relative;
 }
 
-/* On actual small phones, remove the fake bezel so it fills the screen */
-@media (max-width: 420px) {
+/* Full-bleed on real phones — covers 430px Pro Max too, and any touch device */
+@media (max-width: 500px), (hover: none) and (pointer: coarse) {
     .phone-frame {
-        max-height: 100vh;
-        border-radius: 0;
+        max-height: none;
         border: none;
+        border-radius: 0;
+        box-shadow: none;
     }
 }
 
@@ -43,74 +57,58 @@ body {
     height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     align-items: center;
-    padding: 60px 20px 40px;
+    padding: 0 20px;
 }
 
-/* --- The Count Display --- */
+/* --- Count Display (top region) --- */
 .count-display {
-    margin-top: 15vh; /* Pushes it down nicely from the top */
-    text-align: center;
+    flex: 1;                                /* fills space above the controls */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding-top: max(16px, env(safe-area-inset-top));
 }
 
 .count {
-    /* clamp() ensures the font scales perfectly for any screen size */
-    font-size: clamp(4rem, 15vw, 7rem); 
-    font-weight: 800;
-    color: #fff;
-    letter-spacing: -2px;
     display: block;
-    transition: color 0.3s ease;
+    font-size: clamp(4.5rem, 26vw, 9rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;     /* no horizontal jitter */
+    transition: color .3s ease;
+    will-change: transform;
 }
 
-/* Subtle pop animation */
-.count.pop {
-    animation: popAnim 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
+.count.negative { color: #ff4757; }
+
+/* Shrinks the number once it's 5+ digits so it never overflows */
+.count.compact { font-size: clamp(2.5rem, 16vw, 5.5rem); }
+
+.count.pop { animation: popAnim .3s cubic-bezier(.175, .885, .32, 1.275); }
 
 @keyframes popAnim {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.15); }
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.15); }
     100% { transform: scale(1); }
 }
 
-/* --- Button Row --- */
-.button-row {
+/* --- Controls (bottom, thumb reach) --- */
+.controls {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 30px;
-    margin-bottom: auto; /* Pushes buttons towards the lower-middle */
+    gap: 14px;
+    width: 100%;
+    padding-bottom: max(22px, env(safe-area-inset-bottom));
 }
 
-/* --- Minus Button (Subtle) --- */
-.btn-decrement {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.7);
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: all 0.2s ease;
-}
-
-.btn-decrement:hover {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-}
-
-.btn-decrement:active {
-    transform: scale(0.9);
-}
-
-/* --- Big Round Plus Button (Prominent) --- */
+/* Big round + */
 .btn-increment {
-    width: 160px;
-    height: 160px;
+    width:  clamp(160px, 44vw, 200px);
+    height: clamp(160px, 44vw, 200px);
     border-radius: 50%;
     background: linear-gradient(145deg, #6a11cb 0%, #2575fc 100%);
     border: none;
@@ -119,45 +117,90 @@ body {
     justify-content: center;
     align-items: center;
     color: #fff;
-    box-shadow: 
-        0 15px 35px rgba(37, 117, 252, 0.3),
-        inset 0 -4px 10px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.btn-increment:hover {
-    transform: translateY(-5px) scale(1.03);
-    box-shadow: 0 20px 40px rgba(37, 117, 252, 0.4);
+    touch-action: manipulation;
+    box-shadow:
+        0 15px 35px rgba(37, 117, 252, .3),
+        inset 0 -4px 10px rgba(0, 0, 0, .2);
+    transition: transform .3s cubic-bezier(.175, .885, .32, 1.275),
+                box-shadow .2s ease;
 }
 
 .btn-increment:active {
-    transform: translateY(3px) scale(0.95);
-    box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
-    transition: all 0.1s ease;
+    transform: scale(.93);
+    box-shadow: 0 5px 15px rgba(37, 117, 252, .3);
+    transition: transform .1s ease, box-shadow .1s ease;
 }
 
-/* --- Reset Button --- */
-.reset-btn {
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: rgba(255, 255, 255, 0.4);
-    padding: 12px 32px;
-    border-radius: 50px;
+/* Row under the + */
+.btn-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Small − */
+.btn-decrement {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .1);
+    color: rgba(255, 255, 255, .7);
     cursor: pointer;
-    font-size: 0.85rem;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    transition: all 0.3s ease;
-    margin-top: auto; /* Pushes it to the bottom */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    touch-action: manipulation;
+    transition: transform .15s ease, background .2s ease, color .2s ease;
 }
 
-.reset-btn:hover {
-    border-color: rgba(255, 255, 255, 0.3);
+.btn-decrement:active {
+    transform: scale(.9);
+    background: rgba(255, 255, 255, .14);
     color: #fff;
 }
 
-/* Fun detail: Turn the number red if it goes negative! */
-.count.negative {
-    color: #ff4757;
+/* Reset pill */
+.reset-btn {
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 50px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .1);
+    color: rgba(255, 255, 255, .4);
+    cursor: pointer;
+    font-size: .8rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    touch-action: manipulation;
+    transition: transform .15s ease, border-color .2s ease, color .2s ease;
+}
+
+.reset-btn:active {
+    transform: scale(.94);
+    border-color: rgba(255, 255, 255, .3);
+    color: #fff;
+}
+
+/* Hover ONLY where hover actually exists — stops sticky hover on touch.
+   :not(:active) stops hover from overriding the press state on desktop. */
+@media (hover: hover) {
+    .btn-increment:hover:not(:active) {
+        transform: translateY(-5px) scale(1.03);
+        box-shadow: 0 20px 40px rgba(37, 117, 252, .4);
+    }
+    .btn-decrement:hover:not(:active) {
+        background: rgba(255, 255, 255, .1);
+        color: #fff;
+    }
+    .reset-btn:hover:not(:active) {
+        border-color: rgba(255, 255, 255, .3);
+        color: #fff;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .count.pop { animation: none; }
+    .btn-increment, .btn-decrement, .reset-btn { transition: none; }
 }
