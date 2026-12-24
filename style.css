@@ -1,0 +1,163 @@
+/* --- Base & Mobile Layout --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent; /* Removes blue flash on mobile taps */
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0a0a0a; /* Darker background outside the "phone" */
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #ffffff;
+}
+
+/* Creates the vertical "phone" shape */
+.phone-frame {
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    max-height: 850px;
+    background: linear-gradient(180deg, #18181b 0%, #0f0f11 100%);
+    border-radius: 40px;
+    border: 8px solid #27272a;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    position: relative;
+}
+
+/* On actual small phones, remove the fake bezel so it fills the screen */
+@media (max-width: 420px) {
+    .phone-frame {
+        max-height: 100vh;
+        border-radius: 0;
+        border: none;
+    }
+}
+
+.app-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 20px 40px;
+}
+
+/* --- The Count Display --- */
+.count-display {
+    margin-top: 15vh; /* Pushes it down nicely from the top */
+    text-align: center;
+}
+
+.count {
+    /* clamp() ensures the font scales perfectly for any screen size */
+    font-size: clamp(4rem, 15vw, 7rem); 
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -2px;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+/* Subtle pop animation */
+.count.pop {
+    animation: popAnim 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popAnim {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+/* --- Button Row --- */
+.button-row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: auto; /* Pushes buttons towards the lower-middle */
+}
+
+/* --- Minus Button (Subtle) --- */
+.btn-decrement {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.btn-decrement:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.btn-decrement:active {
+    transform: scale(0.9);
+}
+
+/* --- Big Round Plus Button (Prominent) --- */
+.btn-increment {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #6a11cb 0%, #2575fc 100%);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    box-shadow: 
+        0 15px 35px rgba(37, 117, 252, 0.3),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.btn-increment:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 20px 40px rgba(37, 117, 252, 0.4);
+}
+
+.btn-increment:active {
+    transform: translateY(3px) scale(0.95);
+    box-shadow: 0 5px 15px rgba(37, 117, 252, 0.3);
+    transition: all 0.1s ease;
+}
+
+/* --- Reset Button --- */
+.reset-btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.4);
+    padding: 12px 32px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    margin-top: auto; /* Pushes it to the bottom */
+}
+
+.reset-btn:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+/* Fun detail: Turn the number red if it goes negative! */
+.count.negative {
+    color: #ff4757;
+}

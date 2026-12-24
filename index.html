@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mobile Counter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- The "Phone" Container to give it that vertical mobile shape -->
+    <div class="phone-frame">
+        <div class="app-container">
+            
+            <!-- 1. The Count Display (Moved to the top) -->
+            <div class="count-display">
+                <span class="count" id="count">0</span>
+            </div>
+
+            <!-- 2. The Action Buttons -->
+            <div class="button-row">
+                <!-- The Minus Button -->
+                <button class="btn-decrement" id="decBtn" aria-label="Decrement">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </button>
+
+                <!-- The Big Round Plus Button -->
+                <button class="btn-increment" id="incBtn" aria-label="Increment">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- 3. Reset Button at the bottom -->
+            <button class="reset-btn" id="resetBtn">Reset</button>
+            
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
