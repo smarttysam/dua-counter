@@ -1,41 +1,31 @@
-const countDisplay = document.getElementById('count');
-const incBtn = document.getElementById('incBtn');
-const decBtn = document.getElementById('decBtn');
-const resetBtn = document.getElementById('resetBtn');
-
+const countEl = document.getElementById('count');
 let count = 0;
 
-incBtn.addEventListener('click', () => {
-    count++;
-    updateDisplay();
-});
+function render() {
+  countEl.textContent = count;
+  countEl.classList.toggle('negative', count < 0);
+  countEl.classList.toggle('compact', Math.abs(count) >= 10000);
 
-decBtn.addEventListener('click', () => {
-    count--;
-    updateDisplay();
-});
-
-resetBtn.addEventListener('click', () => {
-    if (count === 0) return;          // no pointless pop on 0
-    count = 0;
-    updateDisplay();
-});
-
-function updateDisplay() {
-    const text = String(count);
-    countDisplay.textContent = text;
-
-    countDisplay.classList.toggle('negative', count < 0);
-    countDisplay.classList.toggle('compact', text.length > 4);
-
-    // Reflow trick so the pop restarts on rapid taps
-    countDisplay.classList.remove('pop');
-    void countDisplay.offsetWidth;
-    countDisplay.classList.add('pop');
+  // Restart the pop animation, even during rapid taps
+  countEl.classList.remove('pop');
+  void countEl.offsetWidth; // forces a reflow
+  countEl.classList.add('pop');
 }
 
-// iOS ignores :active unless a touchstart listener exists somewhere
-document.addEventListener('touchstart', () => {}, { passive: true });
+function change(step) {
+  count += step;
+  render();
+}
 
-// Block iOS pinch-zoom (double-tap zoom is already handled by touch-action)
+document.getElementById('plus').addEventListener('click', () => change(1));
+document.getElementById('minus').addEventListener('click', () => change(-1));
+document.getElementById('reset').addEventListener('click', () => {
+  if (count === 0) return;
+  count = 0;
+  render();
+});
+
+// Lets iOS show :active press states
+document.addEventListener('touchstart', () => {}, { passive: true });
+// Extra guard against iOS pinch-zoom
 document.addEventListener('gesturestart', (e) => e.preventDefault());
